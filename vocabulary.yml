@@ -1,0 +1,77 @@
+categories:
+  Clinical & Human Factors:
+    icon: "♡"
+    description: Connect clinical work, usability and device behavior.
+  Systems Engineering:
+    icon: "⌘"
+    description: Trace requirements through functions, interfaces and systems.
+  Software Engineering:
+    icon: "&lt;/&gt;"
+    description: Explore software architecture, middleware and timing.
+  Hardware Engineering:
+    icon: "▦"
+    description: Model electronics, sensors and physical interfaces.
+  Safety & Risk:
+    icon: "△"
+    description: Trace hazards, controls and the evidence for each decision.
+  Cybersecurity:
+    icon: "◇"
+    description: Study trust boundaries, threats and software supply chains.
+  Quality & Regulatory:
+    icon: "✓"
+    description: Connect design controls, verification and regulatory records.
+  Model-Based Engineering:
+    icon: "⬡"
+    description: Query SysML models and automate diagrams, documents and checks.
+tags:
+- Operational
+- Functional
+- Logical
+- Implementation
+- Realization
+- Requirements
+- Architecture
+- Interfaces
+- Allocation
+- Traceability
+- Verification
+- Validation
+- Human Factors
+- Risk Management
+- Clinical Workflow
+- SysML v2
+- KerML
+- Ontology
+- MBSE
+- Architecture as Code
+- Model Querying
+- Document Generation
+- Diagram Generation
+- Model Validation
+- Engineering Automation
+- AI-Assisted Engineering
+- CI/CD
+- ROS 2
+- DDS
+- FPGA
+- QNX
+- Linux
+- RTOS
+- Embedded Systems
+- Artificial Intelligence
+- Robotics
+- Medical Devices
+- Surgical Robotics
+- Electrophysiology
+- Navigation
+- Medical Imaging
+- Infusion Systems
+- ISO 14971
+- IEC 62304
+- IEC 62366
+- ISO 13485
+- ISO 42010
+- IEC 81001-5-1
+- MEMO Ontology
+- MEMO Tools
+- MEMO Architect
