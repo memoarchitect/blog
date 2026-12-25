@@ -1,0 +1,17 @@
+[data-md-color-scheme=default]{--md-primary-fg-color:#0b1e2d;--md-typeset-a-color:#096955;--md-accent-fg-color:#096955;--md-default-bg-color:#fbfcfd}
+[data-md-color-scheme=slate]{--md-primary-fg-color:#0b1e2d;--md-typeset-a-color:#5de1bd;--md-accent-fg-color:#5de1bd}
+.md-header,.md-tabs{background:#0b1e2d;color:#fff}
+.md-header__button.md-logo img{width:2rem;height:auto}
+.md-typeset h1,.md-typeset h2{font-weight:750;letter-spacing:-.02em;color:var(--md-default-fg-color)}
+.md-typeset a:focus-visible{outline:2px solid currentColor}
+.md-typeset .grid.cards>ul>li{border-radius:.55rem}
+.giscus{width:100%;margin-top:2rem}
+.disciplines {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
+.disciplines section {border:1px solid var(--md-default-fg-color--lightest);border-radius:.6rem;padding:.9rem;display:flex;flex-direction:column}
+.disciplines section h3 {margin:0;font-weight:700;font-size:1.05em}
+.disciplines section p {margin:.5rem 0;font-size:.92em}
+.disciplines section>a {margin-top:auto;font-size:.86em}
+.disciplines ul:empty {display:none}
+.discipline-icon{color:var(--md-typeset-a-color);font-size:1.15rem;font-weight:bold;line-height:1.5}
+.md-header .md-search__button {color:#fff;background:rgba(255,255,255,.12)}
+.md-header .md-search__button:hover{background:rgba(255,255,255,.2)}

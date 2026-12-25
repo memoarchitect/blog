@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block extrahead %}
+  {{ super() }}
+  <link rel="alternate" type="application/rss+xml" title="MEMO Engineering Blog" href="https://memoarchitect.com/blog/feed.xml">
+  {% if config.extra.giscus_category_id %}<meta name="giscus-category" content="{{ config.extra.giscus_category_id }}">{% endif %}
+{% endblock %}
