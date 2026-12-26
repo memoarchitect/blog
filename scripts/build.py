@@ -56,11 +56,46 @@ def article_list(posts):
     return ''.join(f'<li>{link(p)}</li>' for p in posts)
 
 
+def excerpt(post):
+    before = post['body'].split('<!-- more -->', 1)[0]
+    lines = [ln.strip() for ln in before.splitlines()[1:] if ln.strip() and not ln.strip().startswith('#')]
+    text = ' '.join(lines)
+    text = re.sub(r'\[([^\]]+)\]\([^)]+\)', r'\1', text)
+    text = re.sub(r'[`*_]', '', text)
+    return text[:220].rstrip() + ('…' if len(text) > 220 else '')
+
+
 def index(posts):
-    lines = ['---\nhide: [navigation, toc]\n---\n# MEMO Engineering Blog', 'Engineering decisions behind medical devices, from clinical work to software, hardware and assurance.']
+    hero = (
+        '<div class="memo-hero">\n'
+        '  <div>\n'
+        '    <span class="memo-hero__eyebrow">MEMO 1.0 &middot; Engineering Blog</span>\n'
+        '    <h1>MEMO Engineering Blog</h1>\n'
+        '    <p class="memo-hero__lead">Engineering decisions behind regulated medical devices &mdash; '
+        'from clinical workflows and architecture to software, hardware, cybersecurity, and assurance.</p>\n'
+        '    <div class="memo-hero__actions">\n'
+        '      <a class="memo-btn memo-btn--primary" href="articles/index.html">Browse all articles &rarr;</a>\n'
+        '      <a class="memo-btn memo-btn--ghost" href="https://github.com/memoarchitect/community/discussions/categories/blog-discussions">Join Discussions</a>\n'
+        '      <a class="memo-btn memo-btn--ghost" href="feed.xml">RSS Feed</a>\n'
+        '    </div>\n'
+        '  </div>\n'
+        '  <div class="memo-hero__mark"><img src="assets/memo-brain.png" alt="MEMO logo"></div>\n'
+        '</div>'
+    )
+    lines = ['---\nhide: [navigation, toc]\ntitle: MEMO Engineering Blog\n---', hero]
     if posts:
         feature = next((p for p in posts if p['meta'].get('pin')), posts[0])
-        lines += ['## Featured article', link(feature)]
+        cat = escape(feature['meta']['categories'][0])
+        dt = feature['date'].strftime('%b %d, %Y')
+        lines += [
+            '## Featured article',
+            '<div class="memo-featured">\n'
+            f'  <div class="memo-featured__meta"><span class="memo-pill">{cat}</span><span>{dt}</span></div>\n'
+            f'  <h3>{link(feature)}</h3>\n'
+            f'  <p>{escape(excerpt(feature))}</p>\n'
+            f'  <a class="memo-featured__cta" href="{feature["url"]}">Read article &rarr;</a>\n'
+            '</div>',
+        ]
     lines += ['## Browse by engineering discipline', '<div class="disciplines">']
     for name, details in CATEGORIES.items():
         entries = [p for p in posts if name in p['meta']['categories']]
@@ -73,12 +108,37 @@ def index(posts):
             empty.write_text(f'# {name}\n\n{details["description"]}\n\nNo articles published yet. [Browse other disciplines](../../../index.md).\n')
         label = escape(name)
         icon = details['icon']
-        lines.append(f'<section><span class="discipline-icon" aria-hidden="true">{icon}</span><h3><a href="{url}">{label}</a></h3>'
-                     f'<p>{escape(details["description"])}</p><ul>{article_list(entries[:3])}</ul>'
-                     f'<a href="{url}">View all · {count} article{"s" if count != 1 else ""}</a></section>')
-    lines += ['</div>', '## Recent articles', '<ul>'+article_list(posts[:6])+'</ul>' if posts else
-              'No articles have been published yet. Subscribe to receive the first issue.',
-              '[All articles](articles/index.md) · [Tags](tags.md) · [Archive](archive.md) · [Authors](authors.md) · [RSS feed](feed.xml)']
+        lines.append(
+            f'<section>'
+            f'<div class="discipline-head"><span class="discipline-icon" aria-hidden="true">{icon}</span>'
+            f'<h3><a href="{url}">{label}</a></h3></div>'
+            f'<div class="discipline-body"><p>{escape(details["description"])}</p>'
+            f'<ul>{article_list(entries[:3])}</ul>'
+            f'<a class="discipline-more" href="{url}">View all &middot; {count} article{"s" if count != 1 else ""} &rarr;</a>'
+            f'</div></section>'
+        )
+    lines += ['</div>', '## Recent articles']
+    if posts:
+        cards = []
+        for p in posts[:6]:
+            cat = escape(p['meta']['categories'][0])
+            dt = p['date'].strftime('%b %d, %Y')
+            cards.append(
+                f'<article class="memo-article-card">'
+                f'<div class="memo-article-card__meta"><span class="memo-pill">{cat}</span><span>{dt}</span></div>'
+                f'<h3>{link(p)}</h3>'
+                f'<p>{escape(excerpt(p))}</p>'
+                f'</article>'
+            )
+        lines.append('<div class="memo-recent-grid">\n' + '\n'.join(cards) + '\n</div>')
+    else:
+        lines.append('No articles have been published yet. Subscribe to receive the first issue.')
+    lines.append(
+        '<div class="memo-footer-links" markdown>\n'
+        '[All articles](articles/index.md) · [Tags](tags.md) · [Archive](archive.md) · '
+        '[Authors](authors.md) · [RSS feed](feed.xml) · [MEMO Documentation](https://memoarchitect.com/memo/)\n'
+        '</div>'
+    )
     (DOCS / 'index.md').write_text('\n\n'.join(lines), encoding='utf-8')
     years = sorted({p['date'].year for p in posts}, reverse=True)
     for page, title, links in [
