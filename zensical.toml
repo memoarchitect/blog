@@ -33,4 +33,4 @@ pagination_per_page = 10
 [project.plugins.tags]
 
 [project.extra]
-giscus_category_id = ""
+giscus_category_id = "DIC_kwDOWgbbE84DOYKb"
