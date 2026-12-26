@@ -79,7 +79,7 @@ def index(posts):
         '      <a class="memo-btn memo-btn--ghost" href="feed.xml">RSS Feed</a>\n'
         '    </div>\n'
         '  </div>\n'
-        '  <div class="memo-hero__mark"><img src="assets/memo-brain.png" alt="MEMO logo"></div>\n'
+        '  <div class="memo-hero__mark"><img src="assets/memo-brain.png" alt="MEMO logo" width="72" height="58"></div>\n'
         '</div>'
     )
     lines = ['---\nhide: [navigation, toc]\ntitle: MEMO Engineering Blog\n---', hero]

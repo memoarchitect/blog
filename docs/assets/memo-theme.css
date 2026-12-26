@@ -62,13 +62,13 @@
 }
 
 .md-header__button.md-logo {
-  padding: 0.2rem 0.35rem;
+  padding: 0.15rem 0.35rem;
 }
 
 .md-header__button.md-logo img {
-  height: 30px;
+  height: 36px;
   width: auto;
-  filter: brightness(0) invert(1) opacity(0.95);
+  filter: brightness(0) invert(1) opacity(0.96);
 }
 
 .md-header .md-search__button {
@@ -217,14 +217,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.75rem;
-  border-radius: 14px;
+  padding: 0.6rem 0.7rem;
+  border-radius: 12px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(45, 212, 168, 0.22);
 }
 
 .memo-hero__mark img {
-  width: 96px;
+  width: 72px;
   height: auto;
   display: block;
   filter: brightness(0) invert(1) opacity(0.94);
@@ -294,9 +294,21 @@
 /* ── Discipline Cards (Muted Editorial Headers matching MEMO 1.0 docs) ─── */
 .disciplines {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
   margin: 0.85rem 0 1.75rem;
+}
+
+@media (max-width: 1024px) {
+  .disciplines {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .disciplines {
+    grid-template-columns: 1fr;
+  }
 }
 
 .disciplines section {
