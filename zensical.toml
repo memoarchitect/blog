@@ -5,7 +5,7 @@ docs_dir = ".build/docs"
 extra_javascript = ["assets/community.js", "assets/math.js", "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"]
 repo_url = "https://github.com/memoarchitect/blog"
 repo_name = "memoarchitect/blog"
-extra_css = ["assets/brand.css"]
+extra_css = ["assets/memo-theme.css"]
 nav = [{"Home" = "index.md"}, {"Articles" = ["articles/index.md"]}, {"Tags" = "tags.md"}, {"Archive" = "archive.md"}, {"Authors" = "authors.md"}, {"Documentation" = "https://memoarchitect.com/memo/"}, {"Community" = "https://memoarchitect.com/community/"}, {"MEMO" = "https://memoarchitect.com/"}]
 [project.theme]
 custom_dir = "overrides"
