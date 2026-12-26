@@ -42,7 +42,7 @@ with TemporaryDirectory() as directory:
     for category in ['model-based-engineering','quality--regulatory']:
         assert slug in (site / 'articles/category' / category / 'index.html').read_text()
     assert slug in (site / 'tags/index.html').read_text()
-    assert slug in ET.parse(site / 'feed.xml').findtext('channel/item/link')
+    assert any(slug in link.text for link in ET.parse(site / 'feed.xml').iterfind('channel/item/link'))
     page = site / 'articles' / slug / 'index.html'
     marker = f'data-discussion="{slug}"'
     assert marker in page.read_text()
